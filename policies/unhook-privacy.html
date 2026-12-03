@@ -34,16 +34,16 @@
     <span class="app-tag">digital detox &amp; focus</span>
     <h1>UnHook — Privacy Policy</h1>
     <p class="policy-meta">
-      <span>Last updated: November 2, 2026</span>
+      <span>Last updated: December 3, 2026</span>
       <span>Developer: SGKS Labs</span>
-      <span>Contact: support@sgkslabs.in</span>
+      <span>Contact: sgkslabs@gmail.com</span>
     </p>
   </section>
 
   <article class="policy-doc">
 
     <h2>1. Overview</h2>
-    <p>UnHook is designed to work entirely on your device. It has no server, no account system, and no third-party advertising or analytics SDKs. This policy explains exactly what the app accesses, why, and what it never does.</p>
+    <p>UnHook is designed to work entirely on your device. It has no server, no account system, and no third-party advertising or analytics SDKs. The one exception is the optional Premium upgrade, which is bought through Google Play (see section 4). This policy explains exactly what the app accesses, why, and what it never does.</p>
 
     <h2>2. What UnHook Does Not Do</h2>
     <ul>
@@ -51,7 +51,7 @@
       <li>No cloud storage or cloud synchronization. There is no UnHook server.</li>
       <li>No advertising SDKs.</li>
       <li>No analytics or crash-reporting SDKs that transmit data off the device.</li>
-      <li>No <code>INTERNET</code> permission is declared in the app at all &mdash; UnHook cannot make a network request even if it tried to.</li>
+      <li>No network requests of UnHook's own. The only network access in the app comes from Google's Play Billing Library (which adds the <code>INTERNET</code> and <code>ACCESS_NETWORK_STATE</code> permissions), and it is used only to talk to Google Play for the optional Premium purchase. None of your usage data, restricted-app list, or settings is ever sent through it.</li>
       <li>No collection of notification content, message text, or screen content.</li>
       <li>No keystroke logging of any kind.</li>
     </ul>
@@ -83,20 +83,29 @@
     <h3>3.5 "Protection Is Active" Notification</h3>
     <p>While protection is turned on, Android requires UnHook to show a persistent, low-priority notification for the background service that watches for restricted-app launches. It carries no personal data &mdash; just a static "UnHook protection is active" message &mdash; and disappears the moment you turn protection off.</p>
 
-    <h2>4. Data Storage</h2>
+    <h2>4. In-App Purchase (Google Play Billing)</h2>
+    <p>UnHook offers one optional, one-time "Premium" purchase that lifts the free tier's limit on restricted apps. This is the only exception to UnHook working entirely offline:</p>
+    <ul>
+      <li>The purchase is processed entirely by Google Play. UnHook never sees or stores your name, email address, or payment details.</li>
+      <li>To show the price and confirm whether you own Premium, UnHook asks Google Play (via the Play Billing Library) for the product's details and your purchase status. UnHook keeps only a local "is Premium" flag on your device.</li>
+      <li>No usage data, screen time, restricted-app list, or notification data is ever included in these requests.</li>
+      <li>Purchase data held by Google is governed by <a href="https://policies.google.com/privacy">Google's Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>5. Data Storage</h2>
     <p>All data UnHook creates &mdash; your restricted-app list, unlock history, screen-time snapshots, and settings &mdash; is stored locally on your device only. It is not backed up to the cloud, and is deleted completely if you uninstall the app, or immediately if you use Settings &rarr; Clear application data inside UnHook.</p>
 
-    <h2>5. Optional PIN</h2>
+    <h2>6. Optional PIN</h2>
     <p>If you choose to set a PIN to protect UnHook's settings from casual changes, the PIN itself is never stored. Only a salted, iterated cryptographic hash of it is stored locally &mdash; the original PIN cannot be recovered from that hash.</p>
 
-    <h2>6. Children's Privacy</h2>
-    <p>UnHook does not knowingly collect data from anyone, of any age, because it does not collect data off-device at all.</p>
+    <h2>7. Children's Privacy</h2>
+    <p>UnHook does not knowingly collect data from anyone, of any age, because it does not collect data off-device at all. (Optional purchases are handled by Google Play under Google's own policies.)</p>
 
-    <h2>7. Changes to This Policy</h2>
+    <h2>8. Changes to This Policy</h2>
     <p>If UnHook's data practices ever change, this page will be updated and the "Last updated" date revised accordingly, before such a change ships.</p>
 
-    <h2>8. Contact</h2>
-    <p>Questions about this policy can be directed to SGKS Labs via <a href="https://sgkslabs.in">sgkslabs.in</a> or <a href="mailto:support@sgkslabs.in">support@sgkslabs.in</a>.</p>
+    <h2>9. Contact</h2>
+    <p>Questions about this policy can be directed to SGKS Labs via <a href="https://sgkslabs.in">sgkslabs.in</a> or <a href="mailto:sgkslabs@gmail.com">sgkslabs@gmail.com</a>.</p>
 
   </article>
 
