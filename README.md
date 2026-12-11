@@ -1,92 +1,73 @@
 # sgkslabs.in
 
-Static landing site for SGKS Labs, showcasing three Android apps:
-**CalorieLogger**, **AutoPulse**, and **ExpenseDiary**.
+Static landing site for SGKS Labs, showcasing nine mobile apps:
+**CalorieLogger**, **AutoPulse**, **ExpenseDiary**, **CoinVault**,
+**WealthPulse**, **Everything I Own**, **Salary Tracker**, **UnHook**, and
+**REC FLOW**.
 
 Plain HTML/CSS/JS — no build step, no framework, no dependencies.
+
+Live at https://www.sgkslabs.in · Repo: https://github.com/sgkslabs/website
 
 ## Structure
 
 ```
 .
-├── index.html                  # single-page site
+├── index.html                  # single-page site (app cards, about, contact)
 ├── styles.css
-├── script.js
+├── script.js                   # footer year + YouTube demo modal
 ├── assets/
 │   ├── favicon.svg
-│   └── logos/
+│   ├── og-image.png            # 1200×630 link-preview image (WhatsApp, X, LinkedIn…)
+│   └── logos/                  # one 512×512 PNG per app
 │       ├── calorielogger.png
 │       ├── autopulse.png
-│       └── expensediary.png
-├── CNAME                       # custom domain: sgkslabs.in
+│       ├── expensediary.png
+│       ├── coinvault.png
+│       ├── wealthpulse.png
+│       ├── everythingiown.png
+│       ├── salarytracker.png
+│       ├── unhook.png
+│       └── recflow.png
+├── policies/                   # per-app privacy policies (+ CalorieLogger usage policy)
+├── app-ads.txt                 # AdMob publisher verification
+├── robots.txt
+├── sitemap.xml
+├── CNAME                       # custom domain for GitHub Pages
 ├── .nojekyll                   # tells GitHub Pages to skip Jekyll processing
 └── .github/workflows/deploy.yml
 ```
 
-## Deploying to GitHub Pages
+## Deploying
 
-### 1. Push this repo to GitHub
+Every push to `main` redeploys automatically via the GitHub Actions workflow
+in `.github/workflows/deploy.yml` (Settings → Pages → Source → GitHub
+Actions). No manual `gh-pages` branch step is needed.
 
-```bash
-cd sgkslabs-site
-git init
-git add .
-git commit -m "Initial site"
-git branch -M main
-git remote add origin https://github.com/<your-username>/<repo-name>.git
-git push -u origin main
-```
+The site is served on `www.sgkslabs.in`; the apex `sgkslabs.in` redirects to
+it. DNS for the apex points at GitHub Pages:
 
-### 2. Enable GitHub Pages (Actions-based deploy)
+| Type  | Host | Value                |
+|-------|------|----------------------|
+| A     | @    | 185.199.108.153      |
+| A     | @    | 185.199.109.153      |
+| A     | @    | 185.199.110.153      |
+| A     | @    | 185.199.111.153      |
+| CNAME | www  | `sgkslabs.github.io` |
 
-In the GitHub repo: **Settings → Pages → Build and deployment → Source →
-GitHub Actions**.
+## Updating content
 
-That's it — the workflow in `.github/workflows/deploy.yml` runs on every
-push to `main` and publishes the site automatically. No manual "gh-pages
-branch" step needed.
-
-### 3. Point the custom domain (sgkslabs.in) at GitHub Pages
-
-The `CNAME` file already contains `sgkslabs.in`, so GitHub Pages will serve
-the site on that domain once DNS is configured. At your domain registrar /
-DNS provider, add:
-
-**If serving from the apex domain (`sgkslabs.in`):**
-
-| Type | Host | Value               |
-|------|------|----------------------|
-| A    | @    | 185.199.108.153      |
-| A    | @    | 185.199.109.153      |
-| A    | @    | 185.199.110.153      |
-| A    | @    | 185.199.111.153      |
-
-**If also serving `www.sgkslabs.in`:**
-
-| Type  | Host | Value                        |
-|-------|------|-------------------------------|
-| CNAME | www  | `<your-username>.github.io`  |
-
-After DNS propagates (can take up to a few hours), go back to
-**Settings → Pages** and:
-- confirm the custom domain shows a green check
-- tick **Enforce HTTPS** once the certificate is issued (usually automatic
-  within minutes to a couple of hours after DNS verifies)
-
-### 4. Verify
-
-Visit `https://sgkslabs.in` — the site should load over HTTPS with the
-padlock, and all three app cards should render with their logos and
-privacy-policy links working.
-
-## Updating content later
-
-- **Add/remove an app card**: edit the `<article class="app-card">` blocks
-  in `index.html`.
-- **Swap a logo**: replace the corresponding PNG in `assets/logos/` (keep
-  it square, ~512×512, and reuse the same filename to avoid touching
-  `index.html`).
-- **Add a Play Store link**: add another `<a class="btn btn-ghost">` inside
-  that app's `.app-links` block.
-
-Every push to `main` redeploys automatically via GitHub Actions.
+- **Add an app**: copy an `<article class="app-card">` block in `index.html`,
+  add its logo to `assets/logos/`, add a policy page under `policies/`, and
+  update the app list in the `<meta name="description">` / `og:description`
+  tags and the "apps shipped" count in the hero.
+- **Store links**: each card's `.app-downloads` block holds the Google Play
+  and iPhone buttons. A not-yet-live store is a
+  `<span class="btn btn-store btn-store-disabled">` — swap it for an
+  `<a class="btn btn-store" href="…">` when the listing goes live.
+- **Demo videos**: set `data-video-id` on the card's `.btn-video` button to
+  the YouTube video ID.
+- **Policy changes**: update the `Last updated: Month D, YYYY` line at the top
+  of the policy page.
+- **Swap a logo**: replace the PNG in `assets/logos/` (square, ~512×512, same
+  filename). If the app set changes, regenerate `assets/og-image.png`.

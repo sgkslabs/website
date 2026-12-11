@@ -1,2 +1,7 @@
+User-agent: *
+Allow: /
+
 User-agent: Google-adstxt
 Disallow:
+
+Sitemap: https://www.sgkslabs.in/sitemap.xml
